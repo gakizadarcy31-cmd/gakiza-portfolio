@@ -1,0 +1,240 @@
+// ============================================
+// GAKIZA'S PORTFOLIO - SINGLE PAGE APP
+// ============================================
+
+console.log('✅ Portfolio loaded successfully!');
+
+// ============================================
+// PAGE SWITCHING FUNCTION
+// ============================================
+function showPage(pageId) {
+  // Hide all pages
+  const pages = document.querySelectorAll('.page');
+  pages.forEach(page => {
+    page.classList.remove('active');
+  });
+
+  // Show selected page
+  const selectedPage = document.getElementById(pageId);
+  if (selectedPage) {
+    selectedPage.classList.add('active');
+  }
+
+  // Update active button
+  const buttons = document.querySelectorAll('.nav-btn');
+  buttons.forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  // Find and activate the clicked button
+  const activeBtn = document.querySelector(`button[onclick="showPage('${pageId}')"]`);
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+  }
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================
+// TYPING ANIMATION FOR ABOUT ME
+// ============================================
+const typingText = "A Grade 7 student passionate about web development, football, and art! 🚀";
+const typingElement = document.getElementById('typingText');
+let index = 0;
+
+function typeText() {
+  if (index < typingText.length) {
+    typingElement.textContent += typingText.charAt(index);
+    index++;
+    setTimeout(typeText, 50);
+  }
+}
+
+// ============================================
+// EMAIL VALIDATION
+// ============================================
+function validateEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(email)) {
+    return { valid: false, message: '❌ Invalid email format' };
+  }
+
+  const fakeDomains = [
+    'test.com', 'example.com', 'fake.com', 'temp.com', 'tempmail.com',
+    'throwaway.email', '10minutemail.com', 'guerrillamail.com', 'mailinator.com',
+    'yopmail.com', 'maildrop.cc', 'spam4.me', 'trashmail.com', 'fakeinbox.com'
+  ];
+
+  const domain = email.split('@')[1].toLowerCase();
+
+  if (fakeDomains.includes(domain)) {
+    return { valid: false, message: '⚠️ This appears to be a temporary/fake email' };
+  }
+
+  if (email.includes('..') || email.startsWith('.') || email.endsWith('.')) {
+    return { valid: false, message: '❌ Email contains invalid characters' };
+  }
+
+  if (email.length > 254) {
+    return { valid: false, message: '❌ Email is too long' };
+  }
+
+  return { valid: true, message: '✅ Email looks good!' };
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const emailInput = document.getElementById('email');
+  if (emailInput) {
+    emailInput.addEventListener('blur', function() {
+      const email = this.value.trim();
+      const emailError = document.getElementById('emailError');
+      const emailStatus = document.getElementById('emailStatus');
+
+      if (email === '') {
+        if (emailError) emailError.style.display = 'none';
+        if (emailStatus) emailStatus.style.display = 'none';
+        return;
+      }
+
+      const validation = validateEmail(email);
+
+      if (validation.valid) {
+        if (emailError) emailError.style.display = 'none';
+        if (emailStatus) {
+          emailStatus.style.display = 'block';
+          emailStatus.textContent = validation.message;
+          emailStatus.style.color = '#4CAF50';
+        }
+        this.style.borderColor = '#4CAF50';
+      } else {
+        if (emailStatus) emailStatus.style.display = 'none';
+        if (emailError) {
+          emailError.style.display = 'block';
+          emailError.textContent = validation.message;
+        }
+        this.style.borderColor = '#ff6b6b';
+      }
+    });
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  const messageInput = document.getElementById('message');
+  if (messageInput) {
+    messageInput.addEventListener('input', function() {
+      const charCount = this.value.length;
+      const maxChars = 500;
+      const charCountElement = document.getElementById('charCount');
+
+      if (charCountElement) {
+        charCountElement.textContent = charCount + ' / ' + maxChars + ' characters';
+      }
+
+      if (charCount > maxChars) {
+        this.value = this.value.substring(0, maxChars);
+      }
+    });
+  }
+});
+
+// ============================================
+// FORM SUBMISSION
+// ============================================
+function submitFeedback(event) {
+  event.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  const rating = document.querySelector('input[name="rating"]:checked');
+
+  let isValid = true;
+
+  if (name.length < 2 || name.length > 50 || !/^[a-zA-Z\s'-]+$/.test(name)) {
+    const nameError = document.getElementById('nameError');
+    if (nameError) {
+      nameError.style.display = 'block';
+      nameError.textContent = '❌ Please enter a valid name';
+    }
+    isValid = false;
+  }
+
+  const emailValidation = validateEmail(email);
+  if (!emailValidation.valid) {
+    const emailError = document.getElementById('emailError');
+    if (emailError) {
+      emailError.style.display = 'block';
+      emailError.textContent = emailValidation.message;
+    }
+    isValid = false;
+  }
+
+  if (message.length < 10 || message.length > 500) {
+    const messageError = document.getElementById('messageError');
+    if (messageError) {
+      messageError.style.display = 'block';
+      messageError.textContent = '❌ Message must be between 10-500 characters';
+    }
+    isValid = false;
+  }
+
+  if (!rating) {
+    alert('❌ Please select a rating');
+    isValid = false;
+  }
+
+  if (!isValid) {
+    return;
+  }
+
+  const feedbackForm = document.getElementById('feedbackForm');
+  const successMessage = document.getElementById('successMessage');
+
+  if (feedbackForm) feedbackForm.style.display = 'none';
+  if (successMessage) {
+    successMessage.style.display = 'block';
+    successMessage.style.animation = 'fadeInUp 0.5s ease-out';
+  }
+
+  console.log({
+    name: name,
+    email: email,
+    message: message,
+    rating: rating.value,
+    timestamp: new Date().toLocaleString()
+  });
+}
+
+function resetForm() {
+  const feedbackForm = document.getElementById('feedbackForm');
+  const successMessage = document.getElementById('successMessage');
+
+  if (feedbackForm) {
+    feedbackForm.reset();
+    feedbackForm.style.display = 'block';
+  }
+  if (successMessage) {
+    successMessage.style.display = 'none';
+  }
+
+  const charCountElement = document.getElementById('charCount');
+  if (charCountElement) {
+    charCountElement.textContent = '0 / 500 characters';
+  }
+}
+
+// ============================================
+// INITIALIZE ON PAGE LOAD
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+  typeText();
+  
+  // Set home page as active by default
+  showPage('home');
+});
+
+window.addEventListener('load', function() {
+  console.log('✅ Portfolio fully loaded!');
+});

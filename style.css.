@@ -1,0 +1,519 @@
+/* ============================================
+   GAKIZA'S PORTFOLIO - SINGLE PAGE APP STYLES
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+  font-family: 'Arial', sans-serif;
+  padding: 20px;
+  margin: 0;
+  transition: background-color 0.5s ease;
+  line-height: 1.6;
+}
+
+/* ============================================
+   NAVIGATION CONTAINER
+   ============================================ */
+
+.nav-container {
+  margin-bottom: 20px;
+  text-align: center;
+  position: sticky;
+  top: 20px;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  background: linear-gradient(135deg, #1565c0, #0d47a1);
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-weight: bold;
+}
+
+.nav-btn:hover {
+  transform: scale(1.05) translateY(-2px);
+  background: linear-gradient(135deg, #0d47a1, #0a3d91);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.nav-btn.active {
+  background: linear-gradient(135deg, #ff6b6b, #ff5252);
+  box-shadow: 0 6px 12px rgba(255, 107, 107, 0.3);
+}
+
+.nav-btn:active {
+  transform: scale(0.98);
+}
+
+/* ============================================
+   PAGE VISIBILITY
+   ============================================ */
+
+.page {
+  display: none;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.page.active {
+  display: block;
+}
+
+/* ============================================
+   HEADINGS
+   ============================================ */
+
+h1, h2, h3, h4, h5 {
+  color: #1565c0;
+  animation: slideInLeft 0.8s ease-out;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 2em;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  border-bottom: 3px solid #1565c0;
+  padding-bottom: 10px;
+}
+
+h1:hover, h2:hover, h3:hover, h4:hover, h5:hover {
+  color: #ff6b6b;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  transform: translateX(5px);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+button {
+  background: linear-gradient(135deg, #1565c0, #0d47a1);
+  color: white;
+  padding: 12px 24px;
+  margin: 10px 5px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-weight: bold;
+  animation: slideInRight 0.8s ease-out;
+}
+
+button:hover {
+  transform: scale(1.1) translateY(-2px);
+  background: linear-gradient(135deg, #0d47a1, #0a3d91);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* ============================================
+   CONTAINERS & DIVS
+   ============================================ */
+
+div {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 10px;
+  animation: fadeInUp 0.8s ease-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+div:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-5px);
+}
+
+/* ============================================
+   TEXT ELEMENTS
+   ============================================ */
+
+p {
+  animation: fadeInUp 1s ease-out;
+  color: #333;
+  font-size: 1em;
+}
+
+img {
+  animation: scaleUp 1.2s ease-out;
+  transition: transform 0.3s ease;
+  max-width: 100%;
+  height: auto;
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+
+ul {
+  animation: fadeInUp 1s ease-out;
+  list-style-position: inside;
+}
+
+li {
+  margin: 8px 0;
+  color: #333;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================
+   NEW ANIMATIONS - EXPERIMENT WITH THESE!
+   ============================================ */
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}
+
+/* ============================================
+   SKILL BARS
+   ============================================ */
+
+.skill-bar {
+  background: linear-gradient(90deg, #4CAF50, #45a049);
+  transition: width 0.8s ease;
+  border-radius: 10px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  color: white;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #1565c0;
+  box-shadow: 0 0 8px rgba(21, 101, 192, 0.3);
+  background-color: #f0f8ff;
+}
+
+input[type="text"]:valid,
+input[type="email"]:valid {
+  border-color: #4CAF50;
+}
+
+input[type="text"]:invalid,
+input[type="email"]:invalid {
+  border-color: #ff6b6b;
+}
+
+/* ============================================
+   RADIO BUTTONS & LABELS
+   ============================================ */
+
+input[type="radio"] {
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+label {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+label:hover {
+  color: #1565c0;
+}
+
+/* ============================================
+   TABLES
+   ============================================ */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+th {
+  background-color: #1565c0;
+  color: white;
+  padding: 15px;
+  text-align: left;
+  font-weight: bold;
+}
+
+td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+  background-color: #f5f5f5;
+  transition: background-color 0.3s ease;
+}
+
+/* ============================================
+   CARD CLASSES
+   ============================================ */
+
+.project-card, 
+.achievement-card, 
+.contact-card, 
+.goal-card, 
+.about-card {
+  animation: fadeInUp 0.6s ease-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover, 
+.achievement-card:hover, 
+.contact-card:hover, 
+.goal-card:hover, 
+.about-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2) !important;
+}
+
+.about-card:hover h4 {
+  animation: bounce 0.6s ease-out;
+}
+
+.counter {
+  animation: countUp 1s ease-out;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 1.8em;
+  }
+
+  h2 {
+    font-size: 1.5em;
+  }
+
+  button {
+    padding: 10px 20px;
+    font-size: 14px;
+    margin: 8px 3px;
+  }
+
+  div {
+    padding: 15px;
+    margin: 10px 0;
+  }
+
+  p {
+    font-size: 0.95em;
+  }
+
+  .nav-container {
+    gap: 5px;
+  }
+
+  .nav-btn {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1565c0;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0d47a1;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.1);
+  margin-top: 40px;
+  border-top: 2px solid #1565c0;
+  color: #333;
+  font-size: 0.9em;
+}
+
+footer p {
+  animation: none;
+  margin: 0;
+}
